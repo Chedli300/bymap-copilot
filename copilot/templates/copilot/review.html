@@ -1,0 +1,52 @@
+{% extends "copilot/base.html" %}
+{% block content %}
+<h1 class="h4">Proposition #{{ log.pk }} · {{ log.shop.name }}
+  {% if log.status == "validated" %}
+    <span class="badge bg-success">Validée</span>
+  {% else %}
+    <span class="badge bg-warning text-dark">Brouillon, non publiée</span>
+  {% endif %}
+</h1>
+<p class="text-muted">Votre texte : « {{ log.input_text }} »</p>
+
+{% for w in log.warnings %}<div class="alert alert-warning py-2">⚠ {{ w }}</div>{% endfor %}
+{% for i in log.invented %}<div class="alert alert-danger py-2">✖ {{ i }}</div>{% endfor %}
+{% if data.offer.missing_fields %}
+<div class="alert alert-info py-2">À compléter : {{ data.offer.missing_fields|join:", " }}</div>
+{% endif %}
+
+<form method="post" class="card card-body">
+  {% csrf_token %}
+  <label class="form-label">Titre</label>
+  <input name="title" class="form-control mb-3" value="{{ data.offer.title }}">
+
+  <div class="row mb-3">
+    <div class="col"><label class="form-label">Prix (TND)</label>
+      <input name="price" class="form-control {% if data.offer.price == None %}border-warning{% endif %}"
+             value="{{ data.offer.price|default_if_none:'' }}" placeholder="à compléter"></div>
+    <div class="col"><label class="form-label">Début</label>
+      <input name="start_date" class="form-control {% if data.offer.start_date == 'à compléter' %}border-warning{% endif %}"
+             value="{{ data.offer.start_date }}"></div>
+    <div class="col"><label class="form-label">Fin</label>
+      <input name="end_date" class="form-control {% if data.offer.end_date == 'à compléter' %}border-warning{% endif %}"
+             value="{{ data.offer.end_date }}"></div>
+  </div>
+
+  <label class="form-label">Conditions (une par ligne)</label>
+  <textarea name="conditions" class="form-control mb-3" rows="3">{{ conditions }}</textarea>
+
+  <label class="form-label">Français</label>
+  <textarea name="text_fr" class="form-control mb-3" rows="3">{{ data.texts.fr }}</textarea>
+  <label class="form-label">العربية</label>
+  <textarea name="text_ar" dir="rtl" class="form-control mb-3" rows="3">{{ data.texts.ar }}</textarea>
+  <label class="form-label">الدارجة التونسية</label>
+  <textarea name="text_derja" dir="rtl" class="form-control mb-3" rows="3">{{ data.texts.derja }}</textarea>
+
+  {% if log.status == "draft" %}
+    <button class="btn btn-success">Valider l'offre</button>
+  {% else %}
+    <p class="mb-0 text-success">Validée le {{ log.validated_at }}.</p>
+  {% endif %}
+</form>
+<a href="/" class="d-block mt-3">← Nouvelle offre</a>
+{% endblock %}

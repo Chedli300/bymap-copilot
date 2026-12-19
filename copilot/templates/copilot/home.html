@@ -1,0 +1,16 @@
+{% extends "copilot/base.html" %}
+{% block content %}
+<h1 class="h4">Nouvelle offre</h1>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+<form method="post" class="card card-body">
+  {% csrf_token %}
+  <label class="form-label">Commerce</label>
+  <select name="shop" class="form-select mb-3">
+    {% for s in shops %}<option value="{{ s.pk }}">{{ s }}</option>{% endfor %}
+  </select>
+  <label class="form-label">Décrivez votre offre en quelques mots</label>
+  <textarea name="text" class="form-control mb-3" rows="3" required
+    placeholder="pizza thon 2 achetées 1 offerte ce week-end"></textarea>
+  <button class="btn btn-primary">Générer</button>
+</form>
+{% endblock %}
