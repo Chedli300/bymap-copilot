@@ -10,7 +10,7 @@ from google import genai
 
 from .schemas import Proposal
 
-PROMPT_VERSION = "v1_extract"
+PROMPT_VERSION = "v2_extract"
 PROMPT_PATH = Path(settings.BASE_DIR) / "prompts" / f"{PROMPT_VERSION}.txt"
 
 
