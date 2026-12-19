@@ -4,7 +4,9 @@ Test de sélection PFE 2027 (IA-02). Le commerçant écrit quelques mots, le cop
 
 ## Captures d'écran
 
-[Ajouter 3 captures : page de saisie, écran de relecture avec alertes, offre validée]
+![Saisie](screenshots/input.png)
+![Relecture](screenshots/review.png)
+![Validée](screenshots/validated.png)
 
 ## Lancement
 
