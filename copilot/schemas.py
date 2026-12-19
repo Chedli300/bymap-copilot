@@ -1,14 +1,18 @@
-from typing import Literal, Optional
-from pydantic import BaseModel, Field
-
+from typing import Literal, Optional, Union
+from pydantic import BaseModel, Field, field_validator
 TO_COMPLETE = "à compléter"
 
 
 class Product(BaseModel):
     name: str = Field(description="Product name, exactly as in the input")
-    quantity: Optional[str] = Field(
+    quantity: Optional[Union[int, float, str]] = Field(
         default=None, description="Quantity if stated, else null"
     )
+
+    @field_validator("quantity", mode="before")
+    @classmethod
+    def quantity_to_str(cls, v):
+        return None if v is None else str(v)
 
 
 class Offer(BaseModel):
