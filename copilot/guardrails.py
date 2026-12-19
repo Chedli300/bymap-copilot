@@ -6,7 +6,7 @@ from .schemas import Proposal, TO_COMPLETE
 MISLEADING_PATTERNS = [
     (r"\bgratuit(e|es|s)?\b|\bfree\b|مجان|ببلاش|بلاش",
      "Le mot « gratuit » est trompeur si un achat est exigé."),
-    (r"le moins cher|moins cher de|الأرخص|أرخص",
+    (r"le moins cher|moins cher de|prix les plus bas|le plus bas|الأرخص|أرخص",
      "Superlatif de prix non vérifiable (« le moins cher »)."),
     (r"\ble meilleur\b|\bn°\s?1\b|\bnuméro 1\b|الأفضل",
      "Superlatif non vérifiable (« le meilleur », « n°1 »)."),
@@ -43,17 +43,31 @@ def invented_values(user_text: str, proposal: Proposal) -> list[str]:
     allowed = _allowed_numbers(user_text)
     problems = []
     o = proposal.offer
+
     if o.price is not None and str(o.price).rstrip("0").rstrip(".") not in allowed:
         problems.append(f"Prix inventé : {o.price}")
+
     if o.discount_percent is not None and str(int(o.discount_percent)) not in allowed:
         problems.append(f"Remise inventée : {o.discount_percent}%")
+
     for field in ("start_date", "end_date"):
-        if getattr(o, field) != TO_COMPLETE and not _numbers(getattr(o, field)) <= allowed:
-            problems.append(f"Date inventée dans {field} : {getattr(o, field)}")
+        value = getattr(o, field)
+        if value == TO_COMPLETE:
+            continue
+        m = re.match(r"\d{4}-(\d{2})-(\d{2})", value)
+        if m:
+            day = str(int(m.group(2)))  # "01" becomes "1"
+        else:
+            nums = _numbers(value)
+            day = next(iter(nums)) if nums else None
+        if day is None or day not in allowed:
+            problems.append(f"Date inventée ou illisible dans {field} : {value}")
+
     for name, text in proposal.texts.model_dump().items():
-        extra = _numbers(text) - allowed
+        extra = {n for n in _numbers(text) - allowed if not re.fullmatch(r"20\d\d", n)}
         if extra:
             problems.append(f"Nombres absents de l'entrée dans le texte {name} : {sorted(extra)}")
+
     return problems
 
 

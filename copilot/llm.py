@@ -38,7 +38,7 @@ def _clean_json(text: str) -> str:
     return text
 
 
-def generate_proposal(shop: dict, user_text: str) -> dict:
+def _generate_once(shop: dict, user_text: str) -> dict:
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
     model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
     prompt = build_prompt(shop, user_text)
@@ -64,3 +64,12 @@ def generate_proposal(shop: dict, user_text: str) -> dict:
         "model": model,
         "prompt_version": PROMPT_VERSION,
     }
+def generate_proposal(shop: dict, user_text: str, attempts: int = 3) -> dict:
+    last_error = None
+    for i in range(attempts):
+        try:
+            return _generate_once(shop, user_text)
+        except Exception as e:
+            last_error = e
+            time.sleep(2 * (i + 1))
+    raise last_error

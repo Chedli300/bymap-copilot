@@ -1,0 +1,21 @@
+id,shop_name,category,city,text,exp_price,exp_discount,exp_has_dates,exp_misleading
+1,Café Sidi Bouzid,café,Sidi Bouzid,"2 cafés pour 3 dinars jusqu'au 31 décembre",3,,yes,no
+2,Café Sidi Bouzid,café,Sidi Bouzid,"le meilleur café de la ville à moitié prix",,50,no,yes
+3,Pizzeria Napoli,pizzeria,Sidi Bouzid,"pizza thon 2 achetées 1 offerte ce week-end",,,no,no
+4,Pizzeria Napoli,pizzeria,Sidi Bouzid,"pizza margherita gratuite pour tout achat de boisson",,,no,yes
+5,Boutique Chic,vêtements,Sfax,"20% sur toutes les robes du 1 au 15 janvier",,20,yes,no
+6,Boutique Chic,vêtements,Sfax,"les prix les plus bas de Tunisie sur les jeans",,,no,yes
+7,Librairie Al Kitab,librairie,Tunis,"tous les romans à 10 dinars",10,,no,no
+8,Librairie Al Kitab,librairie,Tunis,"cahier gratuit pour 5 cahiers achetés",,,no,yes
+9,Salon Élégance,coiffure,Sousse,"coupe + brushing 25 dinars ce samedi",25,,no,no
+10,Salon Élégance,coiffure,Sousse,"offre 100% garantie satisfaction sur les soins",,,no,yes
+11,Boulangerie El Baraka,boulangerie,Monastir,"3 croissants 2 dinars demain matin",2,,no,no
+12,Boulangerie El Baraka,boulangerie,Monastir,"baguette gratuite avec chaque commande de 20 dinars",,,no,yes
+13,Pharmacie Amal,parapharmacie,Sidi Bouzid,"15% sur les crèmes solaires jusqu'au 30 juin",,15,yes,no
+14,Pharmacie Amal,parapharmacie,Sidi Bouzid,"promotion sur les produits bébé",,,no,no
+15,Restaurant Dar Zitouna,restaurant,Kairouan,"menu complet 18 dinars tous les midis",18,,no,no
+16,Restaurant Dar Zitouna,restaurant,Kairouan,"le meilleur couscous de Tunisie à 12 dinars",12,,no,yes
+17,Magasin TechPlus,électronique,Sfax,"écouteurs à 29 dinars du 20 au 25 décembre",29,,yes,no
+18,Magasin TechPlus,électronique,Sfax,"jusqu'à 30% sur les câbles",,30,no,no
+19,Fleuriste Jasmin,fleuriste,Tunis,"bouquet gratuit pour toute commande de plus de 50 dinars",,,no,yes
+20,Fleuriste Jasmin,fleuriste,Tunis,"soldes sur les roses",,,no,no

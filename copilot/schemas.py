@@ -1,3 +1,4 @@
+import re
 from typing import Literal, Optional, Union
 from pydantic import BaseModel, Field, field_validator
 TO_COMPLETE = "à compléter"
@@ -37,6 +38,14 @@ class Offer(BaseModel):
     missing_fields: list[str] = Field(
         default_factory=list, description="Names of fields not found in the input"
     )
+
+    @field_validator("price", "discount_percent", mode="before")
+    @classmethod
+    def to_number(cls, v):
+        if v is None or isinstance(v, (int, float)):
+            return v
+        match = re.search(r"\d+(?:[.,]\d+)?", str(v))
+        return float(match.group().replace(",", ".")) if match else None
 
 
 class Texts(BaseModel):
